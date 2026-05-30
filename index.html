@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChocolateMan</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="title-screen" class="overlay active">
+        <div class="panel">
+          <h1>ChocolateMan</h1>
+          <p>Plateforme belge pixel art, chocolat et patates.</p>
+          <button id="play-btn" class="btn">Jouer</button>
+        </div>
+      </section>
+
+      <section id="hud" class="hud hidden" aria-live="polite">
+        <div>Monde 1-1</div>
+        <div>Score mondial : <span id="hud-score">0</span></div>
+        <div>Vies : <span id="hud-lives">3</span></div>
+        <div>Choco-Flamme : <span id="hud-flame">0%</span></div>
+        <div>Temps : <span id="hud-time">180</span></div>
+      </section>
+
+      <canvas id="game-canvas" width="960" height="540" aria-label="Jeu ChocolateMan"></canvas>
+
+      <section id="pause-screen" class="overlay hidden">
+        <div class="panel">
+          <h2>Pause</h2>
+          <p>Appuie sur Échap pour reprendre.</p>
+        </div>
+      </section>
+
+      <section id="win-screen" class="overlay hidden">
+        <div class="panel">
+          <h2>Victoire</h2>
+          <p>Score final : <span id="win-score">0</span></p>
+          <div id="leaderboard"></div>
+          <button id="replay-win" class="btn">Rejouer</button>
+        </div>
+      </section>
+
+      <section id="gameover-screen" class="overlay hidden">
+        <div class="panel">
+          <h2>Game Over</h2>
+          <p>Score final : <span id="lose-score">0</span></p>
+          <div id="leaderboard-lose"></div>
+          <button id="replay-lose" class="btn">Rejouer</button>
+        </div>
+      </section>
+
+      <section id="mobile-controls" class="mobile-controls hidden" aria-label="Contrôles tactiles">
+        <button data-action="left" class="control">◀</button>
+        <button data-action="right" class="control">▶</button>
+        <button data-action="jump" class="control">⤒</button>
+        <button data-action="attack" class="control">🔥</button>
+      </section>
+    </main>
+
+    <script type="module" src="src/game.js"></script>
+  </body>
+</html>
